@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>шоназаровв | Frontend Developer</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+
+
+    <style>
+      html { scroll-behavior: smooth; }
+      body { font-family: 'Inter', sans-serif; }
+
+      /* Mobile nav toggle */
+      #mobile-menu { display: none; }
+      #mobile-menu.open { display: block; }
+
+      /* Skill card hover */
+      .skill-card {
+        transition: box-shadow 0.2s, transform 0.2s;
+      }
+      .skill-card:hover {
+        box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        transform: translateY(-2px);
+      }
+
+      /* Active skill card (JS selected) */
+      .skill-card.active {
+        background: #000;
+        color: #fff;
+      }
+      .skill-card.active img { filter: invert(1); }
+
+      /* Project card hover */
+      .project-card { transition: box-shadow 0.2s, transform 0.2s; }
+      .project-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.13); transform: translateY(-3px); }
+
+      /* Testimonial card */
+      .testimonial-card { transition: box-shadow 0.2s; }
+      .testimonial-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+
+      /* Form input focus */
+      input:focus, textarea:focus {
+        outline: 2px solid #000;
+        outline-offset: 1px;
+      }
+
+      /* Button transitions */
+      .btn { transition: opacity 0.15s, transform 0.15s; }
+      .btn:hover { opacity: 0.85; transform: translateY(-1px); }
+      .btn:active { transform: translateY(0); }
+
+      /* Experience timeline dot */
+      .exp-dot::before {
+        content: '';
+        display: block;
+        width: 10px; height: 10px;
+        border-radius: 50%;
+        background: #000;
+        margin-right: 12px;
+        flex-shrink: 0;
+        margin-top: 5px;
+      }
+    </style>
+  </head>
+
+  <body class="bg-white text-black antialiased">
+
+    <!-- ═══════════════════════════════════════════
+         HEADER / NAVIGATION
+    ═══════════════════════════════════════════ -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-100">
+      <div class="mx-auto max-w-6xl px-6 md:px-10 py-5 flex items-center justify-between">
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 font-extrabold text-xl" aria-label="Home">
+          <img src="./Images/logo_1.svg" alt="ffff" class="h-7 w-7" />
+          шоназаровв
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center gap-9 text-sm font-medium" aria-label="Primary navigation">
+          <a href="#about" class="hover:underline underline-offset-4 transition-colors">About Me</a>
+          <a href="#skills" class="hover:underline underline-offset-4 transition-colors">Skills</a>
+          <a href="#projects" class="hover:underline underline-offset-4 transition-colors">Project</a>
+          <a href="#contact" class="hover:underline underline-offset-4 transition-colors">Contact Me</a>
+        </nav>
+
+        <!-- Resume button -->
+        <a
+          href="#"
+          class="btn hidden md:inline-flex items-center gap-2 bg-black text-white text-sm font-semibold px-5 py-2.5 rounded focus:ring-2 focus:ring-black focus:ring-offset-2"
+          aria-label="Download Resume"
+        >
+          Resume
+          <img src="./images/Icon_button.png" alt="" class="h-3.5 w-3.5" />
+        </a>
+
+        <!-- Mobile hamburger -->
+        <button
+          id="menu-btn"
+          class="md:hidden p-1 focus:outline-none focus:ring-2 focus:ring-black rounded"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <img src="./images/Vector.svg" alt="Menu" class="h-6 w-6" />
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="md:hidden border-t border-gray-100 bg-white">
+        <nav class="flex flex-col px-6 py-4 gap-1 text-sm font-medium" aria-label="Mobile navigation">
+          <a href="#about" class="px-3 py-2 rounded hover:bg-gray-100 transition-colors">About Me</a>
+          <a href="#skills" class="px-3 py-2 rounded hover:bg-gray-100 transition-colors">Skills</a>
+          <a href="#projects" class="px-3 py-2 rounded hover:bg-gray-100 transition-colors">Project</a>
+          <a href="#contact" class="px-3 py-2 rounded hover:bg-gray-100 transition-colors">Contact Me</a>
+          <a href="#" class="mt-3 block text-center bg-black text-white font-semibold px-3 py-2.5 rounded btn">Resume ↓</a>
+        </nav>
+      </div>
+    </header>
+
+
+    <!-- ═══════════════════════════════════════════
+         HERO SECTION
+    ═══════════════════════════════════════════ -->
+    <section id="about" class="mx-auto max-w-6xl px-6 md:px-10 pt-14 pb-16 md:pt-20 md:pb-24">
+      <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-10 md:gap-6">
+
+        <!-- Text -->
+        <div class="w-full md:max-w-[550px]">
+          <h1 class="text-4xl md:text-[3.2rem] font-medium leading-relaxed tracking-tight ">
+            Hello I'am <span class="font-extrabold ">шоназаровв</span>.<br />
+            <span class="text-black font-bold">Frontend</span>
+            <span class="inline-block  font-bold">Developer</span><br />
+            Based In <span class="font-bold">Uzbek</span>.
+          </h1>
+
+          <p class="mt-6 text-sm md:text-[15px] text-gray-600 leading-relaxed max-w-[440px]">
+            I'm Umidbek Developer. Lorem ipsum is simply dummy text of the printing and
+            typesetting industry. Lorem ipsum has been the industry's standard dummy text
+            ever since the 1500s, when an unknown printer took a galley of type and
+            scrambled it to specimen book.
+          </p>
+
+          <!-- Social icons -->
+          <div class="mt-8 flex items-center gap-3">
+            <a href="#" class="btn focus:ring-2 focus:ring-black rounded" aria-label="Facebook">
+              <img src="./images/Button_1.svg" alt="Facebook" class="h-10 w-10" />
+            </a>
+            <a href="#" class="btn focus:ring-2 focus:ring-black rounded" aria-label="Instagram">
+              <img src="./images/Button_2.svg" alt="Instagram" class="h-10 w-10" />
+            </a>
+            <a href="#" class="btn focus:ring-2 focus:ring-black rounded" aria-label="Twitter">
+              <img src="./images/Button_3.svg" alt="Twitter" class="h-10 w-10" />
+            </a>
+            <a href="#" class="btn focus:ring-2 focus:ring-black rounded" aria-label="GitHub">
+              <img src="./images/Button_4.svg" alt="GitHub" class="h-10 w-10" />
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero illustration -->
+        <div class="flex justify-center md:justify-end w-full md:w-auto">
+          <img
+            src="./images/Boys.svg"
+            alt="Developer illustration"
+            class="w-64 sm:w-80 md:w-[380px] lg:w-[520px]"
+          />
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         SKILLS SECTION
+    ═══════════════════════════════════════════ -->
+    <section id="skills" class="bg-white py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-6 md:px-10">
+
+        <h2 class="text-center text-4xl md:text-5xl font-extrabold tracking-tight">
+          My <span class="underline decoration-2 underline-offset-4">Skills</span>
+        </h2>
+
+        <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-5">
+
+          <!-- Skill cards — row 1 -->
+          <div class="skill-card border border-gray-200 rounded-xl p-6 flex flex-col items-center gap-3 cursor-default">
+            <img src="./images/icon-git.svg" alt="Git" class="h-10 w-10" />
+            <p class="font-bold text-sm">Git</p>
+          </div>
+
+          <div class="skill-card border border-gray-200 rounded-xl p-6 flex flex-col items-center gap-3 cursor-default">
+            <img src="./images/icon-javscript.svg" alt="JavaScript" class="h-10 w-10" />
+            <p class="font-bold text-sm">Javascript</p>
+          </div>
+
+          <div class="skill-card border border-gray-200 rounded-xl p-6 flex flex-col items-center gap-3 cursor-default">
+            <img src="./images/icon-sass.svg" alt="Sass/Scss" class="h-10 w-10" />
+            <p class="font-bold text-sm">Sass/Scss</p>
+          </div>
+
+          <div class="skill-card border border-gray-200 rounded-xl p-6 flex flex-col items-center gap-3 cursor-default">
+            <img src="./images/icon-nest.svg" alt="Nest.js" class="h-10 w-10" />
+            <p class="font-bold text-sm">Nest.Js</p>
+          </div>
+
+          <div class="skill-card border border-gray-200 rounded-xl p-6 flex flex-col items-center gap-3 cursor-default">
+            <img src="./images/icon-storybook.svg" alt="Storybook" class="h-10 w-10" />
+            <p class="font-bold text-sm">Storybook</p>
+          </div>
+
+          <!-- Skill cards — row 2 -->
+          <div class="skill-card border border-gray-200 rounded-xl p-6 flex flex-col items-center gap-3 cursor-default">
+            <img src="./images/icon-nest.svg" alt="Nest.js" class="h-10 w-10" />
+            <p class="font-bold text-sm">Nest.Js</p>
+          </div>
+
+          <div class="skill-card border border-gray-200 rounded-xl p-6 flex flex-col items-center gap-3 cursor-default">
+            <img src="./images/icon-git.svg" alt="Git" class="h-10 w-10" />
+            <p class="font-bold text-sm">Git</p>
+          </div>
+
+          <div class="skill-card border border-gray-200 rounded-xl p-6 flex flex-col items-center gap-3 cursor-default">
+            <img src="./images/icon-storybook.svg" alt="Storybook" class="h-10 w-10" />
+            <p class="font-bold text-sm">Storybook</p>
+          </div>
+
+          <div class="skill-card border border-gray-200 rounded-xl p-6 flex flex-col items-center gap-3 cursor-default">
+            <img src="./images/icon-javscript.svg" alt="Socket.io" class="h-10 w-10" />
+            <p class="font-bold text-sm">Socket.io</p>
+          </div>
+
+          <div class="skill-card border border-gray-200 rounded-xl p-6 flex flex-col items-center gap-3 cursor-default">
+            <img src="./images/icon-sass.svg" alt="Sass/Scss" class="h-10 w-10" />
+            <p class="font-bold text-sm">Sass/Scss</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         EXPERIENCE SECTION
+    ═══════════════════════════════════════════ -->
+    <section id="experience" class="bg-black text-white py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-6 md:px-10">
+
+        <h2 class="text-center text-4xl md:text-5xl font-extrabold tracking-tight">
+          My <span class="underline decoration-2 underline-offset-4">Experience</span>
+        </h2>
+
+        <div class="mt-12 flex flex-col gap-5">
+
+          <!-- Experience item -->
+          <article class="bg-[#111] border border-gray-800 rounded-2xl p-6 md:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <!-- Google logo placeholder -->
+                <div class="h-8 w-8 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+                  <span class="text-[10px] font-bold text-black leading-none">G</span>
+                </div>
+                <h3 class="font-bold text-base md:text-lg">Lead Software Engineer at Google</h3>
+              </div>
+              <time class="text-gray-400 text-sm whitespace-nowrap">Nov 2019 – Present</time>
+            </div>
+            <p class="mt-4 text-gray-300 text-sm md:text-[15px] leading-relaxed max-w-2xl">
+              As a Senior Software Engineer at Google, I played a pivotal role in developing innovative solutions for
+              Google's core search algorithms. Collaborating with a dynamic team of engineers, I contributed to the
+              enhancement of search accuracy and efficiency, optimizing user experiences for millions of users worldwide.
+            </p>
+          </article>
+
+          <article class="bg-[#111] border border-gray-800 rounded-2xl p-6 md:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="h-8 w-8 rounded-full bg-red-600 flex items-center justify-center flex-shrink-0">
+                  <span class="text-[10px] font-bold text-white leading-none">▶</span>
+                </div>
+                <h3 class="font-bold text-base md:text-lg">Software Engineer at Youtube</h3>
+              </div>
+              <time class="text-gray-400 text-sm whitespace-nowrap">Jan 2017 – Oct 2019</time>
+            </div>
+            <p class="mt-4 text-gray-300 text-sm md:text-[15px] leading-relaxed max-w-2xl">
+              At Youtube, I served as a Software Engineer, focusing on the design and implementation of backend systems
+              for the social media giant's dynamic platform. Working on projects that handled large-scale data processing
+              and user engagement features, I leveraged my expertise to ensure seamless functionality and scalability.
+            </p>
+          </article>
+
+          <article class="bg-[#111] border border-gray-800 rounded-2xl p-6 md:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="h-8 w-8 rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0">
+                  <span class="text-[10px] font-bold text-black leading-none">🍎</span>
+                </div>
+                <h3 class="font-bold text-base md:text-lg">Junior Software Engineer at Apple</h3>
+              </div>
+              <time class="text-gray-400 text-sm whitespace-nowrap">Jun 2016 – Dec 2017</time>
+            </div>
+            <p class="mt-4 text-gray-300 text-sm md:text-[15px] leading-relaxed max-w-2xl">
+              During my tenure at Apple, I held the role of Software Architect, where I played a key role in shaping the
+              architecture of mission-critical software projects. Responsible for designing scalable and efficient systems,
+              I provided technical leadership to a cross-functional team.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         ABOUT ME SECTION
+    ═══════════════════════════════════════════ -->
+    <section id="aboutme" class="py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-6 md:px-10">
+        <div class="flex flex-col md:flex-row items-center gap-12 md:gap-16">
+
+          <!-- Illustration -->
+          <div class="flex-shrink-0 flex justify-center">
+            <img
+              src="./images/About_boy.svg"
+              alt="About me illustration"
+              class="w-56 sm:w-72 md:w-[280px]"
+            />
+          </div>
+
+          <!-- Text -->
+          <div class="max-w-xl">
+            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">
+              About <span class="underline decoration-2 underline-offset-4">Me</span>
+            </h2>
+
+            <p class="mt-5 text-sm md:text-[15px] text-gray-700 leading-relaxed">
+              I'm a passionate, self-proclaimed designer who specialises in UI/UX and front‑end development. I enjoy
+              bringing technical and visual aspects of digital products to life. I feel very comfortable designing and
+              coding things from scratch, and enjoy bringing ideas to life in the browser.
+            </p>
+
+            <p class="mt-4 text-sm md:text-[15px] text-gray-700 leading-relaxed">
+              I began my journey as a web developer in 2015, and since then, I've continued to grow and evolve as a
+              developer, taking on new challenges and learning the latest technologies along the way. One of my key
+              skills is that I'm fascinated by web development journey. I'm very excited about working on challenging
+              projects using modern technologies such as: Next.js, TypeScript, NestJs, TailwindCSS, Supabse and much more.
+            </p>
+
+            <p class="mt-4 text-sm md:text-[15px] text-gray-700 leading-relaxed">
+              When I'm not in full-on developer mode, you just find me hovering around a Twitter or a YouTube trend
+              watching the latest tech video. You can follow me on Twitter where I share tech-related ideas and build in
+              public, or you can follow me on GitHub.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         PROJECTS SECTION
+    ═══════════════════════════════════════════ -->
+    <section id="projects" class="bg-black text-white py-16 md:py-24">
+      <div class="mx-auto max-w-6xl px-6 md:px-10">
+
+        <h2 class="text-center text-4xl md:text-5xl font-extrabold tracking-tight">
+          My <span class="underline decoration-2 underline-offset-4">Projects</span>
+        </h2>
+
+        <div class="mt-12 flex flex-col gap-14">
+
+          <!-- Project 01 -->
+          <div class="project-card flex flex-col md:flex-row items-center gap-8 md:gap-12">
+            <div class="w-full md:w-1/2 flex-shrink-0">
+              <img
+                src="./images/Project_1.svg"
+                alt="Crypto Screener Application screenshot"
+                class="w-full rounded-2xl border border-gray-700"
+              />
+            </div>
+            <div class="w-full md:w-1/2">
+              <p class="text-gray-500 font-bold text-5xl leading-none mb-4">01</p>
+              <h3 class="text-xl md:text-2xl font-bold mb-3">Crypto Screener Application</h3>
+              <p class="text-gray-300 text-sm md:text-[15px] leading-relaxed">
+                I'm Evren Shah Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum
+                has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley
+                of type and scrambled it to specimen book.
+              </p>
+              <a
+                href="#"
+                class="btn mt-5 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4 text-white hover:text-gray-300 focus:outline-none focus:ring-2 focus:ring-white rounded"
+                aria-label="View Crypto Screener Application"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+                View Project
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 02 -->
+          <div class="project-card flex flex-col md:flex-row-reverse items-center gap-8 md:gap-12">
+            <div class="w-full md:w-1/2 flex-shrink-0">
+              <img
+                src="./images/Project_2.svg"
+                alt="Euphoria Ecommerce Website Template screenshot"
+                class="w-full rounded-2xl border border-gray-700"
+              />
+            </div>
+            <div class="w-full md:w-1/2">
+              <p class="text-gray-500 font-bold text-5xl leading-none mb-4">02</p>
+              <h3 class="text-xl md:text-2xl font-bold mb-3">Euphoria – Ecommerce (Apparels) Website Template</h3>
+              <p class="text-gray-300 text-sm md:text-[15px] leading-relaxed">
+                I'm Evren Shah Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum
+                has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley
+                of type and scrambled it to specimen book.
+              </p>
+              <a
+                href="#"
+                class="btn mt-5 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4 text-white hover:text-gray-300 focus:outline-none focus:ring-2 focus:ring-white rounded"
+                aria-label="View Euphoria project"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+                View Project
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 03 -->
+          <div class="project-card flex flex-col md:flex-row items-center gap-8 md:gap-12">
+            <div class="w-full md:w-1/2 flex-shrink-0">
+              <img
+                src="./images/Project_3.svg"
+                alt="Blog Website Template screenshot"
+                class="w-full rounded-2xl border border-gray-700"
+              />
+            </div>
+            <div class="w-full md:w-1/2">
+              <p class="text-gray-500 font-bold text-5xl leading-none mb-4">03</p>
+              <h3 class="text-xl md:text-2xl font-bold mb-3">Blog Website Template</h3>
+              <p class="text-gray-300 text-sm md:text-[15px] leading-relaxed">
+                I'm Evren Shah Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum
+                has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley
+                of type and scrambled it to specimen book.
+              </p>
+              <a
+                href="#"
+                class="btn mt-5 inline-flex items-center gap-2 text-sm font-semibold underline underline-offset-4 text-white hover:text-gray-300 focus:outline-none focus:ring-2 focus:ring-white rounded"
+                aria-label="View Blog Website Template"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+                View Project
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+
+
+    <!-- ═══════════════════════════════════════════
+         CONTACT SECTION
+    ═══════════════════════════════════════════ -->
+    <section id="contact" class="py-16 md:py-24 border-t border-gray-100">
+      <div class="mx-auto max-w-6xl px-6 md:px-10">
+        <div class="flex flex-col md:flex-row gap-12 md:gap-20">
+
+          <!-- Left: form -->
+          <div class="w-full md:w-1/2">
+            <div class="flex flex-col gap-4">
+
+              <div>
+                <label for="name" class="sr-only">Your name</label>
+                <input
+                  id="name"
+                  type="text"
+                  placeholder="Your name"
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm placeholder-gray-400 focus:border-black transition-colors"
+                  aria-label="Your name"
+                />
+              </div>
+
+              <div>
+                <label for="email" class="sr-only">Email</label>
+                <input
+                  id="email"
+                  type="email"
+                  placeholder="Email"
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm placeholder-gray-400 focus:border-black transition-colors"
+                  aria-label="Email"
+                />
+              </div>
+
+              <div>
+                <label for="website" class="sr-only">Your website (optional)</label>
+                <input
+                  id="website"
+                  type="url"
+                  placeholder="Your website (optional)"
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm placeholder-gray-400 focus:border-black transition-colors"
+                  aria-label="Your website (optional)"
+                />
+              </div>
+
+              <div>
+                <label for="message" class="sr-only">How can I help?</label>
+                <textarea
+                  id="message"
+                  rows="4"
+                  placeholder="How can I help?"
+                  class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm placeholder-gray-400 focus:border-black transition-colors resize-none"
+                  aria-label="How can I help?"
+                ></textarea>
+              </div>
+
+              <button
+                type="button"
+                class="btn bg-black text-white font-semibold px-6 py-3 rounded-lg text-sm w-fit focus:ring-2 focus:ring-black focus:ring-offset-2"
+              >
+                Get In Touch
+              </button>
+
+              <!-- Social icons below form -->
+              <div class="flex items-center gap-3 mt-2">
+                <a href="#" class="btn focus:ring-2 focus:ring-black rounded" aria-label="Facebook">
+                  <img src="./images/Button_1.svg" alt="Facebook" class="h-10 w-10" />
+                </a>
+                <a href="#" class="btn focus:ring-2 focus:ring-black rounded" aria-label="Instagram">
+                  <img src="./images/Button_2.svg" alt="Instagram" class="h-10 w-10" />
+                </a>
+                <a href="#" class="btn focus:ring-2 focus:ring-black rounded" aria-label="Twitter">
+                  <img src="./images/Button_3.svg" alt="Twitter" class="h-10 w-10" />
+                </a>
+                <a href="#" class="btn focus:ring-2 focus:ring-black rounded" aria-label="GitHub">
+                  <img src="./images/Button_4.svg" alt="GitHub" class="h-10 w-10" />
+                </a>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right: CTA text -->
+          <div class="w-full md:w-1/2 flex flex-col justify-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold leading-tight tracking-tight">
+              Let's <span class="underline decoration-2 underline-offset-4">talk</span> for<br />
+              Something special
+            </h2>
+            <p class="mt-5 text-sm md:text-[15px] text-gray-600 leading-relaxed max-w-sm">
+              I seek to push the limits of creativity to central high-engaging, user-friendly, and memorable interactive experiences.
+            </p>
+            <div class="mt-6 flex flex-col gap-1 text-sm font-medium">
+              <a href="mailto:Youremail@gmail.com" class="hover:underline underline-offset-2 text-black">
+                shoxjahonshonazarov10@gmail.com
+              </a>
+              <a href="tel:1234567890" class="hover:underline underline-offset-2 text-black">
+                +998976001701           
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+    <footer class="bg-black text-white py-6">
+      <div class="mx-auto max-w-6xl px-6 md:px-10 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <a href="#" class="flex items-center gap-2 font-bold text-base" aria-label="Home">
+          <img src="./images/logo_1.svg" alt="" class="h-6 w-6 invert" />
+         шоназаровв
+        </a>
+        <p class="text-gray-400 text-sm text-center">
+          &copy; 2026 шоназаровв. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+
+    <!-- ═══════════════════════════════════════════
+         JS: Mobile menu toggle
+    ═══════════════════════════════════════════ -->
+    <script>
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      menuBtn.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', isOpen);
+      });
+
+      // Close mobile menu when a link is clicked
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    </script>
+
+  </body>
+</html>
